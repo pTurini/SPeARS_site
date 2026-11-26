@@ -78,11 +78,11 @@
         <div class="results-grid">
           <figure class="result-chart">
             <a class="chart-image" href="assets/results/vehicle_throughput.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de vazão de veículos (abre em nova aba)"><img src="assets/results/vehicle_throughput.png" alt="Vazão de veículos por hora nos quatro cenários, comparando Nunca, Sempre e as três versões SPeARS, com valores próximos entre as estratégias." width="640" height="480" loading="lazy" decoding="async"></a>
-            <figcaption><h4>Vazão de veículos</h4><p>Os valores de vazão não apresentam grande variação entre as estratégias analisadas, com a maior queda relativa sendo a redução de 5,9% na vazão de veículos na Rede I no horário de pico da manhã, na comparação entre as estratégias Sempre e Nunca.</p></figcaption>
+            <figcaption><h4>Vazão de veículos</h4><p>Os valores de vazão não apresentam grande variação entre as estratégias. A maior queda relativa foi de 5,9% na Rede I pela manhã, na comparação entre Sempre e Nunca.</p></figcaption>
           </figure>
           <figure class="result-chart">
             <a class="chart-image" href="assets/results/pedestrian_throughput.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de vazão de pedestres (abre em nova aba)"><img src="assets/results/pedestrian_throughput.png" alt="Vazão de pedestres por hora, com pouca variação entre estratégias em cada cenário e maior volume na Rede II." width="640" height="480" loading="lazy" decoding="async"></a>
-            <figcaption><h4>Vazão de pedestres</h4><p>Uma possível explicação para esse fenômeno é que a vazão é limitada não só pelo tempo de cada fase do semáforo, como também pelo número de veículos e pedestres que chegam à interseção. Dessa forma, caso cada fase verde seja longa o suficiente para suportar o fluxo, a vazão não será significativamente alterada com o aumento do tempo das fases verdes e do intervalo entre elas.</p></figcaption>
+            <figcaption><h4>Vazão de pedestres</h4><p>A vazão é limitada pelo tempo de cada fase do semáforo e pelo número de veículos e pedestres que chegam à interseção. Caso cada fase verde seja longa o suficiente para suportar o fluxo, a vazão não será significativamente alterada.</p></figcaption>
           </figure>
         </div>
       </div>
@@ -92,18 +92,17 @@
         <div class="results-grid">
           <figure class="result-chart">
             <a class="chart-image" href="assets/results/vehicle_wait.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de espera de veículos (abre em nova aba)"><img src="assets/results/vehicle_wait.png" alt="Espera média de veículos em segundos. Sempre apresenta os maiores tempos nos quatro cenários, enquanto SPeARS fica próximo de Nunca na Rede I." width="640" height="480" loading="lazy" decoding="async"></a>
-            <figcaption><h4>Espera de veículos</h4><p>Na comparação dos tempos de espera, percebe-se que existe uma relação direta entre o aumento da duração das fases e a espera média experienciada. Isso é esperado, pois o tempo de espera máximo dentro de um único ciclo para um viajante é a soma da duração das fases em que seu movimento é proibido. Para veículos, soma-se também o tempo para que os veículos à sua frente comecem seus movimentos.</p></figcaption>
+            <figcaption><h4>Espera de veículos</h4><p>Existe uma relação direta entre o aumento da duração das fases e a espera média experienciada. Para veículos, soma-se também o tempo para que os veículos à sua frente comecem seus movimentos.</p></figcaption>
           </figure>
           <figure class="result-chart">
             <a class="chart-image" href="assets/results/pedestrian_wait.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de espera de pedestres (abre em nova aba)"><img src="assets/results/pedestrian_wait.png" alt="Espera média de pedestres em segundos. Sempre tem maior espera na maioria dos cenários; na Rede II à tarde, MobileViT apresenta valor ligeiramente superior a Sempre." width="640" height="480" loading="lazy" decoding="async"></a>
-            <figcaption><h4>Espera de pedestres</h4><p>A estratégia Sempre, de forma geral, apresenta os maiores tempos de espera, já que aumenta o tempo de todas as fases de forma indiscriminada, degradando a experiência dos viajantes que não chegam à interseção quando sua passagem já está liberada. Como pedestres regulares são significativamente mais prevalentes nos ambientes simulados, os ganhos nos tempos de espera da estratégia que aplica modelos ideais vêm da eliminação de extensões de fase desnecessárias.</p></figcaption>
+            <figcaption><h4>Espera de pedestres</h4><p>A estratégia Sempre, de forma geral, apresenta os maiores tempos de espera, já que aumenta o tempo de todas as fases de forma indiscriminada. Os ganhos da estratégia que aplica modelos ideais vêm da eliminação de extensões de fase desnecessárias.</p></figcaption>
           </figure>
         </div>
       </div>
 
       <div class="results-analysis">
         <p>Na comparação entre estratégias, percebe-se que a estratégia Nunca é a que possui o pior desempenho geral, enquanto a estratégia Sempre apresenta o melhor desempenho. Em particular, a estratégia Sempre reduziu drasticamente as ocorrências para indivíduos comuns e idosos, completamente eliminando-as em múltiplos cenários.</p>
-        <p>Para as estratégias SPeARS, as taxas de violação de tempo são extremamente próximas entre os modelos MobileNet e MobileViT. Isso se deve ao fato de que o modelo de classificação afeta principalmente a experiência de idosos, que apresentam taxas de violação baixas para ambos os modelos.</p>
       </div>
     </section>
 
