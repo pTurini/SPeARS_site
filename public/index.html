@@ -13,7 +13,7 @@
   <header class="header container">
     <a class="brand" href="#inicio" aria-label="SPeARS, início"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SPeARS<span class="brand-dot">.</span></a>
     <nav aria-label="Navegação principal">
-      <a href="#projeto">O projeto</a><a href="#tecnologia">Como funciona</a><a href="#equipe">Equipe</a>
+      <a href="#projeto">O projeto</a><a href="#tecnologia">Como funciona</a><a href="#resultados">Resultados</a><a href="#equipe">Equipe</a>
     </nav>
     <a class="header-link" href="https://github.com/Rafael-Innecco/SPeARS">Código no GitHub <span aria-hidden="true">↗</span></a>
   </header>
@@ -62,9 +62,49 @@
       </ol>
     </div></section>
 
-    <section class="section container intro results" id="resultados" aria-labelledby="results-title">
-      <div><h2 id="results-title">Resultados em simulação</h2></div>
-      <div class="intro-copy"><p>Nos cenários avaliados, o SPeARS reduziu as travessias que pessoas idosas e com mobilidade reduzida não conseguiam concluir no tempo disponível, com pouca variação no fluxo de veículos atendido.</p></div>
+    <section class="section container results" id="resultados" aria-labelledby="results-title">
+      <div class="section-heading">
+        <h2 id="results-title">Resultados em simulação</h2>
+        <p>Nos cenários avaliados, o SPeARS reduziu as travessias não concluídas a tempo por idosos e usuários de aparelhos de mobilidade, com pouca variação na vazão de veículos.</p>
+      </div>
+      <div class="results-context">
+        <p>O controle foi avaliado no SUMO em duas regiões de São Paulo: o cruzamento das avenidas Brasil e Nove de Julho (Rede I) e uma travessia da Avenida Santo Amaro (Rede II), nos picos da manhã e da tarde. Cada configuração foi simulada 15 vezes, por cinco horas de tempo simulado, e os gráficos apresentam as médias obtidas.</p>
+        <p><strong>Como ler os gráficos:</strong> “Nunca” mantém a temporização original; “Sempre” amplia o tempo em todos os ciclos para atender usuários de aparelhos de mobilidade. As versões SPeARS usam detecção YOLO11n e classificação MobileViT ou MobileNet, com seus erros de reconhecimento simulados. “Ideal” considera reconhecimento sem falhas. Compare as estratégias dentro de cada cenário, pois a demanda e a geometria das redes são diferentes.</p>
+        <p class="results-source">Fonte: gráficos e análise da seção “Simulação do Controle de Tráfego” da monografia do SPeARS.</p>
+      </div>
+
+      <div class="results-group" aria-labelledby="throughput-title">
+        <h3 id="throughput-title">Vazão de veículos e pedestres</h3>
+        <div class="results-grid">
+          <figure class="result-chart">
+            <a class="chart-image" href="assets/results/vehicle_throughput.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de vazão de veículos (abre em nova aba)"><img src="assets/results/vehicle_throughput.png" alt="Vazão de veículos por hora nos quatro cenários, comparando Nunca, Sempre e as três versões SPeARS, com valores próximos entre as estratégias." width="640" height="480" loading="lazy" decoding="async"></a>
+            <figcaption><h4>Vazão de veículos</h4><p>Os valores de vazão não apresentam grande variação entre as estratégias analisadas, com a maior queda relativa sendo a redução de 5,9% na vazão de veículos na Rede I no horário de pico da manhã, na comparação entre as estratégias Sempre e Nunca.</p></figcaption>
+          </figure>
+          <figure class="result-chart">
+            <a class="chart-image" href="assets/results/pedestrian_throughput.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de vazão de pedestres (abre em nova aba)"><img src="assets/results/pedestrian_throughput.png" alt="Vazão de pedestres por hora, com pouca variação entre estratégias em cada cenário e maior volume na Rede II." width="640" height="480" loading="lazy" decoding="async"></a>
+            <figcaption><h4>Vazão de pedestres</h4><p>Uma possível explicação para esse fenômeno é que a vazão é limitada não só pelo tempo de cada fase do semáforo, como também pelo número de veículos e pedestres que chegam à interseção. Dessa forma, caso cada fase verde seja longa o suficiente para suportar o fluxo, a vazão não será significativamente alterada com o aumento do tempo das fases verdes e do intervalo entre elas.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="results-group" aria-labelledby="wait-title">
+        <h3 id="wait-title">Tempo médio de espera</h3>
+        <div class="results-grid">
+          <figure class="result-chart">
+            <a class="chart-image" href="assets/results/vehicle_wait.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de espera de veículos (abre em nova aba)"><img src="assets/results/vehicle_wait.png" alt="Espera média de veículos em segundos. Sempre apresenta os maiores tempos nos quatro cenários, enquanto SPeARS fica próximo de Nunca na Rede I." width="640" height="480" loading="lazy" decoding="async"></a>
+            <figcaption><h4>Espera de veículos</h4><p>Na comparação dos tempos de espera, percebe-se que existe uma relação direta entre o aumento da duração das fases e a espera média experienciada. Isso é esperado, pois o tempo de espera máximo dentro de um único ciclo para um viajante é a soma da duração das fases em que seu movimento é proibido. Para veículos, soma-se também o tempo para que os veículos à sua frente comecem seus movimentos.</p></figcaption>
+          </figure>
+          <figure class="result-chart">
+            <a class="chart-image" href="assets/results/pedestrian_wait.png" target="_blank" rel="noopener" aria-label="Ampliar gráfico de espera de pedestres (abre em nova aba)"><img src="assets/results/pedestrian_wait.png" alt="Espera média de pedestres em segundos. Sempre tem maior espera na maioria dos cenários; na Rede II à tarde, MobileViT apresenta valor ligeiramente superior a Sempre." width="640" height="480" loading="lazy" decoding="async"></a>
+            <figcaption><h4>Espera de pedestres</h4><p>A estratégia Sempre, de forma geral, apresenta os maiores tempos de espera, já que aumenta o tempo de todas as fases de forma indiscriminada, degradando a experiência dos viajantes que não chegam à interseção quando sua passagem já está liberada. Como pedestres regulares são significativamente mais prevalentes nos ambientes simulados, os ganhos nos tempos de espera da estratégia que aplica modelos ideais vêm da eliminação de extensões de fase desnecessárias.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="results-analysis">
+        <p>Na comparação entre estratégias, percebe-se que a estratégia Nunca é a que possui o pior desempenho geral, enquanto a estratégia Sempre apresenta o melhor desempenho. Em particular, a estratégia Sempre reduziu drasticamente as ocorrências para indivíduos comuns e idosos, completamente eliminando-as em múltiplos cenários.</p>
+        <p>Para as estratégias SPeARS, as taxas de violação de tempo são extremamente próximas entre os modelos MobileNet e MobileViT. Isso se deve ao fato de que o modelo de classificação afeta principalmente a experiência de idosos, que apresentam taxas de violação baixas para ambos os modelos.</p>
+      </div>
     </section>
 
     <section class="section container development" aria-labelledby="development-title">

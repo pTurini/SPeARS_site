@@ -61,6 +61,20 @@ h1{font-size:clamp(2.3rem,4vw,3.35rem);line-height:1.12;letter-spacing:-.04em;ma
 .steps h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:16px}
 .steps p{font-size:.88rem;color:var(--muted);margin-bottom:25px}
 .tag{font-size:.61rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid #dce1d4;padding:7px 10px;display:inline-block;border-radius:3px}
+.results-context{max-width:900px;color:var(--muted);font-size:.93rem}
+.results-source{font-size:.78rem}
+.results-group{margin-top:44px}
+.results-group>h3{margin-bottom:18px}
+.results-analysis{max-width:900px;color:var(--muted);font-size:.9rem;margin-top:24px}
+.results-analysis p:last-child{margin-bottom:0}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.result-chart{margin:0;min-width:0;border:1px solid var(--line);border-radius:5px;background:#fff;overflow:hidden}
+.chart-image{display:block;padding:12px}
+.chart-image:focus-visible{outline-offset:-6px}
+.chart-image img{display:block;width:100%;height:auto}
+.result-chart figcaption{border-top:1px solid var(--line);padding:22px 24px;background:var(--paper)}
+.result-chart h4{font-size:1rem;font-weight:600;margin:0 0 10px}
+.result-chart p{font-size:.88rem;color:var(--muted);margin-bottom:0}
 .development{display:grid;grid-template-columns:1fr 1fr;gap:110px}
 .development>div>p:not(.eyebrow){color:var(--muted);font-size:.92rem;max-width:390px}
 .development .text-link{margin-top:12px;border-bottom:1px solid var(--ink);padding-bottom:7px}
@@ -108,6 +122,10 @@ h1{font-size:clamp(2.15rem,8vw,3rem)}
 .visual-heading{font-size:.57rem}
 .section{padding-block:58px}
 .intro,.development{grid-template-columns:1fr;gap:24px}
+.results-grid{grid-template-columns:1fr;gap:22px}
+.results-group{margin-top:34px}
+.chart-image{padding:6px}
+.result-chart figcaption{padding:20px}
 .intro-copy{padding-top:0}
 .section-heading{display:block}
 .section-heading>p{margin-top:23px;max-width:100%}
